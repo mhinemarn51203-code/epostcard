@@ -1,4 +1,4 @@
-[12/29/2026 5:55 PM] Êthañ Lõuis: <!DOCTYPE html>
+[12/29/2026 6:01 PM] Alpha Collection: <!DOCTYPE html>
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
@@ -23,6 +23,7 @@
     }
 
     .card {
+      position: relative;
       width: 100%;
       max-width: 420px;
       background: rgba(255, 255, 255, 0.96);
@@ -31,15 +32,16 @@
       text-align: center;
       box-shadow: 0 18px 42px rgba(190, 48, 105, 0.16);
       border: 2px solid #ffd6e6;
+      overflow: hidden;
     }
 
     .photo-box {
-      width: 120px;
-      height: 120px;
+      width: 132px;
+      height: 132px;
       margin: 0 auto 14px;
       border-radius: 22px;
-      background: #fff0f6;
-      border: 2px dashed #f49ac2;
+      background: #ffffff;
+      border: 2px solid #ffd6e6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -47,6 +49,7 @@
       font-size: 56px;
     }
 
+    .photo-box svg,
     .photo-box img {
       width: 100%;
       height: 100%;
@@ -58,33 +61,36 @@
       font-size: clamp(20px, 5vw, 25px);
       line-height: 1.4;
       color: #241018;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .message {
       font-size: 15px;
       line-height: 1.75;
       color: #5c3b49;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       min-height: 28px;
     }
 
     .actions {
+      position: relative;
+      min-height: 128px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
+      padding-bottom: 8px;
     }
 
     button {
-      flex: 1 1 145px;
       border: none;
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 13px 18px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.18s ease, left 0.18s ease, top 0.18s ease;
     }
 
     button:active {
@@ -92,14 +98,19 @@
     }
 
     .btn-yes {
+      width: 100%;
+      max-width: 280px;
       background: linear-gradient(135deg, #ec4899, #db2777);
       color: #fff;
       box-shadow: 0 8px 18px rgba(219, 39, 119, 0.28);
+      z-index: 2;
     }
 
     .btn-no {
+      position: relative;
       background: #f5e6ec;
       color: #6b4655;
+      z-index: 3;
     }
 
     .celebration {
@@ -121,12 +132,51 @@
 <body>
   <main class="card">
     <div class="photo-box" id="photoBox">
-      <img
-        id="cardPhoto"
-        src="main.jpg"
-        alt="Main Photo"
-        onerror="this.remove(); document.getElementById('photoBox').textContent = '🐼';"
-      />
+      <!-- အဓိက Panda ပုံ (SVG) -->
+      <svg id="pandaSvg" viewBox="0 0 220 220" aria-label="Sad cute panda">
+        <!-- Floating hearts -->
+        <path d="M96 22c-3-5-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-7-11-2z" fill="#ff5c8a"/>
+        <path d="M174 44c-3-5-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-7-11-2z" fill="#ff5c8a"/>
+        <path d="M44 74c-3-5-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-7-11-2z" fill="#ff5c8a"/>
+        <path d="M188 142c-3-5-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-7-11-2z" fill="#ff5c8a"/>
+        <path d="M36 168c-3-5-11-4-11 2 0 5 11 12 11 12s11-7 11-12c0-6-8-7-11-2z" fill="#ff5c8a"/>
+
+        <!-- Ears -->
+        <ellipse cx="56" cy="70" rx="22" ry="26" transform="rotate(-24 56 70)" fill="#3b2321"/>
+        <ellipse cx="168" cy="70" rx="22" ry="26" transform="rotate(24 168 70)" fill="#3b2321"/>
+
+        <!-- Body -->
+        <path d="M68 158c-12 20-8 42 18 46h54c24-2 29-22 18-45-12-22-78-22-90-1z" fill="#ffffff" stroke="#3b2321" stroke-width="6" stroke-linejoin="round"/>
+        <ellipse cx="74" cy="200" rx="14" ry="8" fill="#3b2321"/>
+        <ellipse cx="150" cy="200" rx="14" ry="8" fill="#3b2321"/>
+[12/29/2026 6:01 PM] Alpha Collection: <!-- Head -->
+        <path d="M112 44c44 0 74 28 74 68 0 28-14 48-34 58-16 8-64 8-80 0-20-10-34-30-34-58 0-40 30-68 74-68z" fill="#ffffff" stroke="#3b2321" stroke-width="6" stroke-linejoin="round"/>
+
+        <!-- Blush -->
+        <ellipse cx="64" cy="138" rx="14" ry="10" fill="#f7b2bd"/>
+        <ellipse cx="160" cy="138" rx="14" ry="10" fill="#f7b2bd"/>
+        <path d="M58 134l-4 8M64 134l-4 8M70 134l-4 8M154 134l-4 8M160 134l-4 8M166 134l-4 8" stroke="#d97a8c" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- Eyebrows -->
+        <path d="M74 96c8-3 16 1 21 6" fill="none" stroke="#3b2321" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M150 96c-8-3-16 1-21 6" fill="none" stroke="#3b2321" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Eyes -->
+        <circle cx="84" cy="118" r="15" fill="#2b1918"/>
+        <circle cx="140" cy="118" r="15" fill="#2b1918"/>
+        <circle cx="79" cy="112" r="5.5" fill="#ffffff"/>
+        <circle cx="91" cy="123" r="2.8" fill="#ffffff"/>
+        <circle cx="135" cy="112" r="5.5" fill="#ffffff"/>
+        <circle cx="147" cy="123" r="2.8" fill="#ffffff"/>
+
+        <!-- Mouth -->
+        <path d="M106 138c3-5 9-5 12 0" fill="none" stroke="#3b2321" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Paws -->
+        <path d="M84 128c-18 4-24 26-14 44 5 9 18 11 26 5 6-5 6-14 3-24" fill="#ffffff" stroke="#3b2321" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M140 128c18 4 24 26 14 44-5 9-18 11-26 5-6-5-6-14-3-24" fill="#ffffff" stroke="#3b2321" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M98 164c4 10 24 10 28 0-4 14-24 14-28 0z" fill="#3b2321"/>
+      </svg>
     </div>
 
     <h1 id="title">ကိုယ့်ကို Block ဖြည်ပေးပါနော်🥺</h1>
@@ -158,15 +208,36 @@
     let noIndex = 0;
     let yesScale = 1;
 
-    noBtn.addEventListener("click", () => {
+    function moveNoButton() {
+      const boxRect = actions.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxLeft = Math.max(0, boxRect.width - btnRect.width);
+      const maxTop = Math.max(0, boxRect.height - btnRect.height);
+
+      const nextLeft = Math.random() * maxLeft;
+      const nextTop = Math.random() * maxTop;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = ${nextLeft}px;
+      noBtn.style.top = ${nextTop}px;
+    }
+
+    function handleNoAction(e) {
+      e.preventDefault();
       message.textContent = noMessages[noIndex % noMessages.length];
       noIndex += 1;
-      yesScale = Math.min(yesScale + 0.14, 1.45);
+      yesScale = Math.min(yesScale + 0.1, 1.25);
       yesBtn.style.transform = scale(${yesScale});
-    });
-[12/29/2026 5:55 PM] Êthañ Lõuis: yesBtn.addEventListener("click", () => {
+      moveNoButton();
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("click", handleNoAction);
+
+    yesBtn.addEventListener("click", () => {
       title.textContent = "Yayy! သွန်းငယ်ကချစ်ဖို့ကောင်းလိုက်တာကွာ🥰";
-      message.textContent = "";
+[12/29/2026 6:01 PM] Alpha Collection: message.textContent = "";
       actions.style.display = "none";
       photoBox.innerHTML = <img src="celebration.jpg" alt="Celebration Photo" onerror="this.parentElement.textContent='🎉💖';" />;
       celebration.textContent = "ကိုယ့်ကို block ပြန်ဖြည်ပေးလို့ကျေးဇူးအများကြီးတင်ပါတယ် သွန်းငယ်။ မုန့်ဝယ်ကျွေးမယ်နော် သွန်းငယ်။";
